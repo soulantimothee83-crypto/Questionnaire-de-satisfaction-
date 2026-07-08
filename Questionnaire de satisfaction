@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulaire de Satisfaction - Le Roumagnan</title>
+    <style>
+        :root {
+            --magenta: #d11a5b;
+            --teal: #1cb5c2;
+            --yellow: #f9b233;
+            --bg-light: #fdfbf7;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 15px;
+            color: #333;
+        }
+        .form-container {
+            max-width: 500px;
+            background: #fff;
+            margin: 0 auto;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            overflow: hidden;
+            border: 2px solid #eef2f1;
+        }
+        .header {
+            text-align: center;
+            padding: 25px 15px;
+            background: var(--bg-light);
+            border-bottom: 3px dashed var(--teal);
+        }
+        .header h1 {
+            color: var(--magenta);
+            margin: 5px 0;
+            font-size: 24px;
+            text-transform: uppercase;
+        }
+        .header p {
+            font-size: 14px;
+            color: #666;
+            margin: 10px 0 0 0;
+        }
+        .section-title {
+            color: var(--magenta);
+            font-size: 16px;
+            font-weight: bold;
+            border-bottom: 2px solid #f2f2f2;
+            padding-bottom: 5px;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+        .form-padding {
+            padding: 20px;
+        }
+        .radio-group, .checkbox-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        label {
+            display: flex;
+            align-items: center;
+            background: #f8faf9;
+            padding: 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            border: 1px solid #e8eceb;
+            transition: 0.2s;
+        }
+        label:active {
+            background: #e8eceb;
+        }
+        input[type="radio"], input[type="checkbox"] {
+            margin-right: 10px;
+            accent-color: var(--teal);
+            transform: scale(1.1);
+        }
+        .eval-row {
+            margin-bottom: 15px;
+            background: #fafbfc;
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid #edf1f0;
+        }
+        .eval-label {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .eval-options {
+            display: flex;
+            justify-content: space-between;
+            padding: 0 5px;
+        }
+        .eval-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 11px;
+            color: #666;
+        }
+        .eval-btn input {
+            margin-bottom: 4px;
+        }
+        textarea {
+            width: 100%;
+            height: 80px;
+            border: 1px solid #ced6d4;
+            border-radius: 10px;
+            padding: 10px;
+            box-sizing: border-box;
+            resize: none;
+            font-family: inherit;
+            margin-bottom: 15px;
+        }
+        textarea:focus {
+            outline: none;
+            border-color: var(--teal);
+        }
+        .submit-btn {
+            width: 100%;
+            background: var(--magenta);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 4px 10px rgba(209, 26, 91, 0.2);
+        }
+        .submit-btn:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <div class="header">
+        <h1>Formulaire de Satisfaction</h1>
+        <p><strong>Merci d'avoir séjourné au Roumagnan !</strong><br>Votre avis est précieux pour nous aider à nous améliorer.</p>
+    </div>
+
+    <form class="form-padding" action="#" method="POST">
+        
+        <div class="section-title">Votre Séjour</div>
+        <div class="radio-group">
+            <label><input type="radio" name="type_sejour" value="famille"> En famille</label>
+            <label><input type="radio" name="type_sejour" value="amis"> Entre amis</label>
+            <label><input type="radio" name="type_sejour" value="groupe"> En groupe</label>
+            <label><input type="radio" name="type_sejour" value="association"> Association</label>
+        </div>
+
+        <div class="section-title">Durée du Séjour</div>
+        <div class="radio-group">
+            <label><input type="radio" name="duree" value="1-2"> 1 à 2 nuits</label>
+            <label><input type="radio" name="duree" value="3-6"> 3 à 6 nuits</label>
+            <label><input type="radio" name="duree" value="1sem"> 1 semaine</label>
+            <label><input type="radio" name="duree" value="plus"> Plus d'une semaine</label>
+        </div>
+
+        <div class="section-title">Évaluez votre séjour (1 à 5)</div>
+        <p style="font-size: 11px; color: #888; margin-top: -10px;">1 = Très insatisfait | 5 = Très satisfait</p>
+
+        <!-- Ligne Évaluation -->
+        <div class="eval-row">
+            <div class="eval-label">Accueil à votre arrivée</div>
+            <div class="eval-options">
+                <label class="eval-btn"><input type="radio" name="accueil" value="1">1</label>
+                <label class="eval-btn"><input type="radio" name="accueil" value="2">2</label>
+                <label class="eval-btn"><input type="radio" name="accueil" value="3">3</label>
+                <label class="eval-btn"><input type="radio" name="accueil" value="4">4</label>
+                <label class="eval-btn"><input type="radio" name="accueil" value="5">5</label>
+            </div>
+        </div>
+
+        <div class="eval-row">
+            <div class="eval-label">Disponibilité de l'équipe</div>
+            <div class="eval-options">
+                <label class="eval-btn"><input type="radio" name="equipe" value="1">1</label>
+                <label class="eval-btn"><input type="radio" name="equipe" value="2">2</label>
+                <label class="eval-btn"><input type="radio" name="equipe" value="3">3</label>
+                <label class="eval-btn"><input type="radio" name="equipe" value="4">4</label>
+                <label class="eval-btn"><input type="radio" name="equipe" value="5">5</label>
+            </div>
+        </div>
+
+        <div class="eval-row">
+            <div class="eval-label">Propreté du logement</div>
+            <div class="eval-options">
+                <label class="eval-btn"><input type="radio" name="proprete" value="1">1</label>
+                <label class="eval-btn"><input type="radio" name="proprete" value="2">2</label>
+                <label class="eval-btn"><input type="radio" name="proprete" value="3">3</label>
+                <label class="eval-btn"><input type="radio" name="proprete" value="4">4</label>
+                <label class="eval-btn"><input type="radio" name="proprete" value="5">5</label>
+            </div>
+        </div>
+
+        <div class="eval-row">
+            <div class="eval-label">Calme du site</div>
+            <div class="eval-options">
+                <label class="eval-btn"><input type="radio" name="calme" value="1">1</label>
+                <label class="eval-btn"><input type="radio" name="calme" value="2">2</label>
+                <label class="eval-btn"><input type="radio" name="calme" value="3">3</label>
+                <label class="eval-btn"><input type="radio" name="calme" value="4">4</label>
+                <label class="eval-btn"><input type="radio" name="calme" value="5">5</label>
+            </div>
+        </div>
+
+        <div class="section-title">Ce que vous avez préféré</div>
+        <textarea name="prefere" placeholder="Partagez vos meilleurs moments..."></textarea>
+
+        <div class="section-title">Ce que nous pourrions améliorer</div>
+        <textarea name="ameliorer" placeholder="Vos suggestions pour nous aider..."></textarea>
+
+        <div class="section-title">Souhaitez-vous revenir ?</div>
+        <div class="radio-group">
+            <label><input type="radio" name="revenir" value="oui"> Oui</label>
+            <label><input type="radio" name="revenir" value="peut-etre"> Peut-être</label>
+            <label><input type="radio" name="revenir" value="non"> Non</label>
+        </div>
+
+        <button type="submit" class="submit-btn">Envoyer mes réponses</button>
+    </form>
+</div>
+
+</body>
+</html>
